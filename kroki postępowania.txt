@@ -1,0 +1,27 @@
+
+1. Dobór danych i określenie celu biznesowego
+
+• Odrzuciliśmy dane generowane przez AI oraz oklepane zbiory z kursów na rzecz świeżego, polskiego zbioru Poland Housing Prices from Notarial Deeds (2026) z Kaggle.
+• Zdefiniowaliśmy konkretny problem biznesowy: porównanie realnych cen transakcyjnych z aktów notarialnych z cenami ofertowymi deweloperów w 16 miastach wojewódzkich oraz analiza zmiany podaży ofert w czasie.
+
+2. Czyszczenie i przygotowanie danych w Power Query (ETL)
+
+• Wczytaliśmy dwa pliki CSV (cities.csv oraz cities_history.csv), wymuszając kodowanie 65001: Unicode (UTF-8) oraz skanowanie całego zestawu danych, żeby naprawić polskie znaki (np. Kraków, Łódzkie, Śląskie).
+• Z pliku cities.csv wydzieliliśmy czystą tabelę wymiarów Dim_Cities (zostawiając tylko county_teryt, city, voivodeship, usuwając duplikaty i ujednolicając wielkość liter).
+• Z pliku cities_history.csv stworzyliśmy tabelę faktów Fact_MarketSnapshots – usunęliśmy zbędne kolumny opisowe (city, voivodeship), naprawiliśmy format liczb dziesiętnych za pomocą ustawień regionalnych (Angielski – Stany Zjednoczone, żeby kropki nie generowały błędów) oraz celowo zachowaliśmy wartości null (żeby nie zafałszować średnich zerami).
+
+3. Modelowanie danych w architekturze Star Schema (Schemat Gwiazdy)
+
+• W DAX wygenerowaliśmy dynamiczną tabelę kalendarza Dim_Date (z rokiem, miesiącem, tygodniem roku i dniem tygodnia) i oznaczyliśmy ją jako oficjalną tabelę dat.
+• Spięliśmy model w Widoku modelu za pomocą dwóch relacji jeden do wielu (1 : *) z jednokierunkowym filtrowaniem od wymiarów do tabeli faktów:
+	• Dim_Cities[county_teryt] → Fact_MarketSnapshots[county_teryt]
+	• Dim_Date[Date] → Fact_MarketSnapshots[snapshot_date]
+
+4. Analityka i miary w DAX
+
+• Utworzyliśmy dedykowaną tabelę na miary (_Miary).
+• Rozwiązaliśmy kluczowy problem analityczny tzw. miar póładdytywnych (semi-additive measures): ponieważ tabela faktów zawiera cykliczne zrzuty danych z różnych tygodni, napisaliśmy miary z użyciem zmiennych VAR oraz funkcji CALCULATE i MAX, żeby Power BI pokazywał zawsze najnowszy stan rynku dla wybranego okresu, zamiast błędnie sumować oferty i ceny ze wszystkich tygodni razem (Mediana Ceny Transakcyjnej, Mediana Ceny Ofertowej, Aktywne Oferty Deweloperów, Luka Cenowa Pierwotny %).
+
+5. Wizualizacja danych (Dashboard w Power BI)
+
+• Zaprojektowaliśmy przejrzysty raport na jednej stronie: nagłówek biznesowy z filtrem rozwijanym po województwach (Dim_Cities[voivodeship]), 3 karty KPI na górze oraz 3 wykresy opowiadające spójną historię (porównanie cen transakcyjnych z ofertowymi w miastach, ranking procentowej luki cenowej oraz trend liczby ofert deweloperskich w czasie).
