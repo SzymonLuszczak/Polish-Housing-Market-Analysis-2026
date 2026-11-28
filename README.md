@@ -33,3 +33,14 @@ Real estate buyers and analysts often struggle to see the real gap between what 
 ### 3. Advanced DAX & Semi-Additive Measures
 * Created a dedicated `_Measures` table.
 * Solved the **semi-additive measure** challenge: because the dataset consists of periodic weekly snapshots, standard `SUM` or `AVERAGE` functions would double-count listings across dates. Using `VAR`, `CALCULATE`, and `MAX`, the measures dynamically retrieve the latest available market snapshot for any selected timeframe.
+ ## 💡 Business Recommendations
+Based on the findings from the 2026 market snapshots, here are key takeaways for market participants:
+* **For Homebuyers & Investors:** In cities with the widest price gaps (such as **Gdańsk**, **Białystok**, and **Toruń**), developer asking prices significantly exceed actual notarial deed values. Buyers have strong grounds for price negotiation or should compare primary market offers against the secondary market before committing.
+* **For Real Estate Developers:** With active developer supply stabilizing around **111.14k listings** and a **13.15% average gap** between asking and closing prices, aggressive price hikes may slow down sales velocity. Pricing strategies in high-gap cities should be aligned closer to actual transaction medians rather than aspirational asking levels.
+
+## 🚀 Future Improvements (Next Steps)
+Looking at the additional metrics available in the dataset (`Fact_MarketSnapshots`), the next iteration of this report could include:
+* **Primary vs. Secondary Market Breakdown:** Incorporating `median_secondary_pln_m2` and `gap_vs_resale_deeds_pct` to compare developer offers directly against resale apartments.
+* **Price Distribution & Volatility:** Utilizing the 25th and 75th percentile columns (`p25_price_per_m2_pln`, `p75_price_per_m2_pln`) to visualize price spread within each city, rather than relying solely on medians.
+* **Year-over-Year (YoY) & Sales Volume Analysis:** Adding `yoy_change_pct` and `deeds_12m` to evaluate long-term price momentum alongside actual transaction volume.
+
