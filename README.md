@@ -1,3 +1,5 @@
+https://www.kaggle.com/datasets/krzysztoffilipiak/poland-housing-prices
+
 # Polish Housing Market Analysis (2026): Notarial Deeds vs. Developer Offers
 
 ## 📌 Project Overview
