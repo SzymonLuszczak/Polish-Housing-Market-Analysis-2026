@@ -3,7 +3,7 @@ https://www.kaggle.com/datasets/krzysztoffilipiak/poland-housing-prices
 # Polish Housing Market Analysis (2026): Notarial Deeds vs. Developer Offers
 
 ## 📌 Project Overview
-This end-to-end Business Intelligence project analyzes the Polish residential real estate market in 2026 across 16 major cities. Using a real-world dataset from Kaggle (*Poland Housing Prices from Notarial Deeds*), the report compares actual transaction prices from notarial deeds against primary market asking prices from developers, while tracking active listing trends over time.
+This end-to-end Business Intelligence project analyzes the Polish residential real estate market in 2026(October and November) across 16 major cities. Using a real-world dataset from Kaggle (*Poland Housing Prices from Notarial Deeds*), the report compares actual transaction prices from notarial deeds against primary market asking prices from developers, while tracking active listing trends over time.
 
 ## 🎯 Business Problem & Key Insights
 Real estate buyers and analysts often struggle to see the real gap between what developers ask for and what buyers actually pay. This dashboard answers three key questions:
