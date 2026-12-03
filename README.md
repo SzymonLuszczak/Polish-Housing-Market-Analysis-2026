@@ -33,6 +33,41 @@ Real estate buyers and analysts often struggle to see the real gap between what 
 ### 3. Advanced DAX & Semi-Additive Measures
 * Created a dedicated `_Measures` table.
 * Solved the **semi-additive measure** challenge: because the dataset consists of periodic weekly snapshots, standard `SUM` or `AVERAGE` functions would double-count listings across dates. Using `VAR`, `CALCULATE`, and `MAX`, the measures dynamically retrieve the latest available market snapshot for any selected timeframe.
+
+```dax
+Active Developer Listings = 
+VAR LatestDate = MAX(Fact_MarketSnapshots[snapshot_date])
+RETURN
+CALCULATE(
+    SUM(Fact_MarketSnapshots[developer_offers]),
+    Dim_Date[Date] = LatestDate
+)
+
+Primary Market Price Gap % = 
+VAR LatestDate = MAX(Fact_MarketSnapshots[snapshot_date])
+RETURN
+CALCULATE(
+    AVERAGE(Fact_MarketSnapshots[gap_vs_primary_deeds_pct]),
+    Dim_Date[Date] = LatestDate
+)
+
+Median Asking Price = 
+VAR LatestDate = MAX(Fact_MarketSnapshots[snapshot_date])
+RETURN
+CALCULATE(
+    MEDIAN(Fact_MarketSnapshots[median_asking_price_per_m2_pln]),
+    Dim_Date[Date] = LatestDate
+)
+
+Median Transaction Price = 
+VAR LatestDate = MAX(Fact_MarketSnapshots[snapshot_date])
+RETURN
+CALCULATE(
+    MEDIAN(Fact_MarketSnapshots[median_price_per_m2_pln]),
+    Dim_Date[Date] = LatestDate
+)
+```
+
  ## 💡 Business Recommendations
 Based on the findings from the 2026 market snapshots, here are key takeaways for market participants:
 * **For Homebuyers & Investors:** In cities with the widest price gaps (such as **Gdańsk**, **Białystok**, and **Toruń**), developer asking prices significantly exceed actual notarial deed values. Buyers have strong grounds for price negotiation or should compare primary market offers against the secondary market before committing.
