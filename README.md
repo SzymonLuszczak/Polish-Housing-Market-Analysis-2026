@@ -43,4 +43,5 @@ Looking at the additional metrics available in the dataset (`Fact_MarketSnapshot
 * **Primary vs. Secondary Market Breakdown:** Incorporating `median_secondary_pln_m2` and `gap_vs_resale_deeds_pct` to compare developer offers directly against resale apartments.
 * **Price Distribution & Volatility:** Utilizing the 25th and 75th percentile columns (`p25_price_per_m2_pln`, `p75_price_per_m2_pln`) to visualize price spread within each city, rather than relying solely on medians.
 * **Year-over-Year (YoY) & Sales Volume Analysis:** Adding `yoy_change_pct` and `deeds_12m` to evaluate long-term price momentum alongside actual transaction volume.
+  
 GitHub Repository: https://github.com/SzymonLuszczak/Polish-Housing-Market-Analysis-2026: https://www.kaggle.com/datasets/krzysztoffilipiak/poland-housing-prices
